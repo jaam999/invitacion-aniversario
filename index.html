@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ff6f91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Para mi amor ❤️</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body{
+  overflow:hidden;color:#fff;
+  background:linear-gradient(145deg,#ff416c,#ff5f8f 48%,#ff9ab5);
+  min-height:100svh;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 15%,rgba(255,255,255,.35),transparent 35%);
+}
+.screen{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  position:relative;z-index:2;
+}
+.card{
+  width:min(100%,430px);max-height:90svh;overflow:auto;
+  padding:32px 24px;border-radius:34px;text-align:center;
+  background:rgba(255,255,255,.17);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 25px 70px rgba(116,13,47,.3);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  animation:in .9s ease;
+}
+.card::-webkit-scrollbar{display:none}
+.top{font-size:46px;letter-spacing:3px;animation:heartbeat 1.5s infinite}
+.small{margin-top:18px;font-size:15px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.9}
+h1{font-size:clamp(30px,9vw,43px);line-height:1.08;margin:13px 0 18px;text-shadow:0 4px 18px rgba(100,10,40,.25)}
+.invite{font-size:20px;line-height:1.55;font-weight:600;margin:0 0 28px}
+button{
+  appearance:none;border:0;outline:0;border-radius:999px;
+  padding:17px 42px;font-size:19px;font-weight:800;
+  color:#ed3768;background:#fff;
+  box-shadow:0 12px 30px rgba(90,10,40,.28);
+  transition:.18s transform;
+}
+button:active{transform:scale(.94)}
+.hint{font-size:13px;margin-top:18px;opacity:.8}
+.hidden{display:none}
+.celebrate{animation:in .8s ease}
+.emojis{font-size:43px;line-height:1.3;animation:bounce 1s infinite alternate}
+.message{font-size:18px;line-height:1.72;margin:18px 0 0;font-weight:500}
+.final{font-size:29px;font-weight:900;margin-top:22px}
+.signature{font-size:15px;margin-top:10px;opacity:.9}
+.heart{
+ position:fixed;bottom:-70px;z-index:1;pointer-events:none;
+ animation:rise linear forwards;filter:drop-shadow(0 2px 5px rgba(100,0,30,.15))
+}
+.spark{
+ position:fixed;z-index:10;pointer-events:none;font-size:30px;
+ animation:spark 1.7s ease-out forwards
+}
+@keyframes in{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes heartbeat{50%{transform:scale(1.12)}}
+@keyframes bounce{to{transform:translateY(-7px) scale(1.03)}}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}
+  10%{opacity:.9}100%{transform:translateY(-120svh) rotate(360deg) scale(1.25);opacity:0}
+}
+@keyframes spark{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.7)}
+}
+@media(max-width:380px){
+ .card{padding:26px 19px}.invite{font-size:18px}.message{font-size:17px;line-height:1.62}
+}
+</style>
+</head>
+<body>
+<div class="screen">
+ <main class="card">
+  <section id="invite">
+   <div class="top">❤️ 💕 ❤️</div>
+   <div class="small">Una invitación especial</div>
+   <h1>Mi amor 🥰</h1>
+   <p class="invite">Estás invitada a una cena para celebrar<br><strong>nuestro primer aniversario</strong> 🍷🕯️❤️</p>
+   <button id="accept">Aceptar ❤️</button>
+   <div class="hint">Toca el botón para abrir tu sorpresa ✨</div>
+  </section>
+
+  <section id="love" class="hidden">
+   <div class="celebrate">
+    <div class="emojis">🥳❤️😍🎉</div>
+    <h1>¡Tenemos una cita! ❤️</h1>
+    <p class="message">
+      Apenas cumplimos un año pero esto que tenemos se ha sentido como si
+      estuviéramos juntos toda la vida, te sigo amando con la misma intensidad
+      desde el primer día, aún me enamoro de esa sonrisa, de esos ojos, de ese
+      pelo que me encanta, de lo mucho que te preocupas por mí, gracias por
+      amarme como lo has hecho, te amo con todo mi corazón, hasta viejitos. ❤️
+    </p>
+    <div class="final">Te amo con todo mi corazón ❤️</div>
+    <div class="signature">Por muchos años más, juntos. 👩‍❤️‍👨♾️</div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<script>
+const hearts=["❤️","💕","💗","💖","💓","💘","💝","😍","🥰","😘","💞"];
+function heart(){
+ const e=document.createElement("div");
+ e.className="heart";e.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+ e.style.left=Math.random()*100+"vw";
+ e.style.fontSize=18+Math.random()*27+"px";
+ e.style.animationDuration=5+Math.random()*6+"s";
+ document.body.appendChild(e);setTimeout(()=>e.remove(),12000);
+}
+setInterval(heart,260);
+
+const btn=document.getElementById("accept");
+btn.addEventListener("click",()=>{
+ document.getElementById("invite").classList.add("hidden");
+ document.getElementById("love").classList.remove("hidden");
+ navigator.vibrate?.([40,30,70]);
+
+ for(let i=0;i<45;i++){
+   setTimeout(()=>{
+    const e=document.createElement("div");e.className="spark";
+    e.textContent=["🥳","❤️","😍","🎉"][i%4];
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*260;
+    e.style.left="50%";e.style.top="50%";
+    e.style.setProperty("--x",Math.cos(a)*d+"px");
+    e.style.setProperty("--y",Math.sin(a)*d+"px");
+    document.body.appendChild(e);setTimeout(()=>e.remove(),1800);
+   },i*35);
+ }
+ for(let i=0;i<40;i++)setTimeout(heart,i*55);
+});
+</script>
+</body>
+</html>
